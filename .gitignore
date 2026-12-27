@@ -1,0 +1,45 @@
+# Environment variables.
+# .env
+# .env.*
+# !.env.example
+
+# Dependencies
+# node_modules/
+# venv/
+# .venv/
+
+# Build outputs
+# dist/
+# out/
+
+# Logs
+# *.log
+# logs/
+
+# Cache
+# .cache/
+# __pycache__/
+# *.pyc
+
+# IDE and editor files
+.vscode/
+# .idea/
+# *.swp
+
+# Operating system files
+# .DS_Store
+# Thumbs.db
+
+# Test coverage
+# coverage/
+# .coverage
+
+# Temporary files
+# *.tmp
+# *.bak
+
+# Temporary folders
+build/
+
+# Top level Folders
+layers/
