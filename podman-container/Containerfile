@@ -1,0 +1,62 @@
+# FROM: Establishes your starting environment.
+#       The variable "FROM" accepts the following:
+
+# Operating system userspace	  u-buntu, debian, alpine
+# Programming languages	        python, ruby, golang
+# Compilers	                    gcc, rust
+# Build environments	          maven, gradle
+# Web servers	                  nginx, httpd
+# Databases	                    mysql, postgres, mongo
+# AI frameworks	                tensorflow/tensorflow, pytorch/pytorch
+# Custom environments	          my-custom-image
+
+# docker.io     /library/package
+#   │                │
+#   │                └── /Official library namespace/package reference:TAG
+#   |
+#   └─────────────────── Registry address
+
+# library --> https://hub.docker.com/search
+
+# NOTES: 
+#        - Each "FROM" starts a separate build stage. 
+#        - Only the final "FROM" stage becomes your resulting image.
+#        - Nothing from the first stage enters the final image unless you explicitly configure it.
+
+FROM docker.io/library/bash:5.2.21 AS bash-source
+
+RUN mkdir -p /rootfs/etc \
+    /opt/pkg/petalinux/petalinux-v2025-1
+
+RUN cp -r /etc/apk /rootfs/etc/
+
+# Obtain the Petalinux installer and put it to the Image.
+
+RUN  
+
+# Install packages and dependencies
+
+# apk	            Package manager available in the builder image.
+# --root /rootfs	Install packages into /rootfs instead of /.
+# --initdb	        Initialize a package database inside /rootfs.
+# --no-cache	    Avoid storing downloaded packages in a local cache.
+# add	            Install the specified packages.
+# coreutils	        Provides ls, cp, mv, mkdir, etc.
+# ncurses-libs	    Provides terminal libraries required by Bash.
+
+RUN apk --root /rootfs --initdb --no-cache add \
+    coreutils \
+    ncurses-libs
+
+# Include Bash.
+RUN cp /usr/local/bin/bash /rootfs/bin/bash
+
+
+
+# Stage 2 — Import the generated filesystem.
+FROM scratch
+
+COPY --from=bash-source /rootfs/ / 
+COPY --from=bash-source /opt
+
+CMD ["/bin/bash"]

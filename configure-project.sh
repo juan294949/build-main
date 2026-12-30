@@ -12,6 +12,8 @@ declare -a layers_list
 git clone -b "${BRANCH}" "https://github.com/juan294949/poky.git" "${PATH_TO_LAYERS}/poky"
 git clone -b "${BRANCH}" "https://github.com/juan294949/meta-zybo.git" "${PATH_TO_LAYERS}/meta-zybo"
 git clone "https://github.com/juan294949/meta-custom-projects.git" "${PATH_TO_LAYERS}/meta-custom-projects"
+git clone -b xilinx_v2025.1 "https://github.com/Xilinx/meta-petalinux-tools/tree/xlnx_rel_v2025.1/recipes-core/meta"
+git clone -b "${BRANCH}" "https://github.com/juan294949/meta-zybo.git" "${PATH_TO_LAYERS}/meta-zybo"
 
 echo "Configuring environment:"
 source ${PATH_TO_LAYERS}/poky/oe-init-build-env
